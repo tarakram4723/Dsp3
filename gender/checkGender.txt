@@ -1,0 +1,79 @@
+'''Write the Gender Detection Program
+
+1.This program should be able to identify the gender
+
+2.Use the tictactoeQL.py program as a base to use pickle library to understand how the program stores information using pickle
+
+3.Use learning logic of tic tac toe to store names and patterns'''
+
+
+
+import os
+import pickle
+
+def predict_gender(name):
+    """Predict the gender based on the name."""
+    if name[-1].lower() in 'aeiy':
+        return "Feminine"
+    elif name[-1].lower() in 'nrdlo':
+        return "Masculine"
+    elif name[-2:].lower() in ['ie']:
+        return "Feminine"
+    else:
+        return "Not sure"
+
+def save_q_table(q_table, filename="q_name_table.pkl"):
+    """Save the q_table using pickle."""
+    with open(filename, 'wb') as file:
+        pickle.dump(q_table, file)
+    print("Q-table saved to", filename)
+
+def load_q_table(filename="q_name_table.pkl"):
+    """Load the q_table from pickle if it exists."""
+    if os.path.exists(filename):
+        with open(filename, 'rb') as file:
+            q_table = pickle.load(file)
+        print("Q-table loaded from", filename)
+        return q_table
+    else:
+        print("No previous Q-table found, starting fresh.")
+        return {}
+
+def main():
+    """Main function to predict and update gender based on user input."""
+    q_table = load_q_table()
+
+    while True:
+        name = input("Enter a name to check for gender: ")
+        
+        if name in q_table:
+            print(f"The '{name}' is already saved and gender is: {q_table[name]}")
+        else:
+            predicted_gender = predict_gender(name)
+            print(f"Predicted gender for '{name}' is: {predicted_gender}")
+            confirmation = input(f"Is this correct? (y/n): ").lower()
+            
+            if confirmation == 'y':
+                q_table[name] = predicted_gender
+                print(f"Gender for '{name}' saved as '{predicted_gender}'.")
+            else:
+                # Ask for the correct gender
+                correct_gender = input(f"What is the correct gender for '{name}'? (Masculine/Feminine): ").strip().capitalize()
+                if correct_gender in ['Masculine', 'Feminine']:
+                    q_table[name] = correct_gender
+                    print(f"Gender for '{name}' updated to '{correct_gender}'.")
+                else:
+                    print("Invalid input. Please enter 'Masculine' or 'Feminine'.")
+
+        # Ask if the user wants to enter another name
+        continue_inp = input("Do you want to enter another name? (y/n): ").strip().lower()
+        if continue_inp != 'y':
+            print("Exiting the program.")
+            break
+
+    # Save the updated q_table before exiting
+    save_q_table(q_table)
+
+if __name__ == "__main__":
+    main()
+

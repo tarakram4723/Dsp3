@@ -1,0 +1,57 @@
+Gender detection program
+
+Write the Gender Detection Program
+
+This program should be able to identify the gender
+
+Use the tictactoe program as a base to use pickle library to understand how the program stores information using pickle
+
+Use learning logic of tic tac toe to store names and patterns
+
+Steps:
+
+1) import pickle library & import os library
+2) program should ask user to enter a name or exit to quit!
+2) ask the user to confirm predection store name with the gender.
+3) check the names ending with vowels consider as females and if the names ends with consonents consider as males.
+4) the user enter the name program predict the gender.
+5) from the pickle file select  the best prediction.
+6) we need to store the data and load data.
+7) function checks the last character of the name to classify it as masculine, feminine, or neutral.
+8) check if the given name is in pickle data if not add it to the pickle data and ask the user for gender.
+
+Flowchart:
+
+Start
+  |
+load the pickle file
+  |
+train from the data
+  | 
+get user choice(predict or train)
+  |
+if the choice is train ask user for both name and gender
+  |
+save the data to the pickle file
+  |
+if the user choice is predict ask for name 
+  |
+check if the name exist in the pickle file return predicted gender based on past data
+  |
+if name is not exist in pickle file check the gender logic (name ends with vowels/consonents)
+  |
+if ends with vowels it might be female or if it ends with consonents it might be male.
+  |
+if the user confirm the predection is correct add name to the pickle file,
+then ask to the user do you want to enter the another name or exit the program.
+  |
+give user choice to exit the program.
+  |
+End
+
+
+
+
+
+
+
